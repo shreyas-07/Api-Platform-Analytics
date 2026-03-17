@@ -1,0 +1,32 @@
+# API Platform Analytics - Configuration
+# Adjust thresholds and paths for your environment
+
+pipeline:
+  raw_data_path: "data/raw"
+  staging_path: "data/staging"
+  marts_path: "data/marts"
+  database_path: "data/analytics.db"
+
+anomaly_detection:
+  # Z-score threshold (higher = fewer, more extreme anomalies)
+  z_score_threshold: 3.0
+  # IQR multiplier for robust outlier detection
+  iqr_multiplier: 1.5
+  # Minimum data points for anomaly detection
+  min_samples: 10
+
+data_generation:
+  # For sample data generation
+  num_records: 10000
+  date_range_days: 30
+  endpoints:
+    - "/v1/chat/completions"
+    - "/v1/embeddings"
+    - "/v1/completions"
+    - "/v1/moderations"
+  device_types:
+    - "web"
+    - "ios"
+    - "android"
+    - "tv"
+    - "api_client"
